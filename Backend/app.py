@@ -34,6 +34,8 @@ def init_db():
 def home():
     return render_template('login.html')
 
+
+
 @app.route('/signup', methods=['GET', 'POST'])
 def signup():
     if request.method == 'POST':
@@ -64,26 +66,28 @@ def signup():
     # For GET request → render template (if someone visits manually)
     return render_template('signup.html')
 
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        email = request.form['email']
-        password = request.form['password']
+        data = request.get_json()
+        email = data.get('email')
+        password = data.get('password')
 
-        conn = sqlite3.connect(DB_PATH) # Connect to the SQLite database
-        cursor = conn.cursor() # Creating a cursor object to execute SQL commands
+        conn = sqlite3.connect(DB_PATH)
+        cursor = conn.cursor()
         cursor.execute("SELECT * FROM users WHERE email=? AND password=?", (email, password))
-        user = cursor.fetchone() # Fetching the user record
+        user = cursor.fetchone()
         conn.close()
 
         if user:
-            session['user'] = user[1]  # store username
-            flash("Login successful!", "success")
-            return redirect(url_for('dashboard'))
+            session['user'] = user[1]
+            return jsonify({"status": "success", "message": "Login successful!"})
         else:
-            flash("Invalid credentials!", "danger")
+            return jsonify({"status": "error", "message": "Invalid email or password."})
 
     return render_template('login.html')
+
 
 
 @app.route('/dashboard')

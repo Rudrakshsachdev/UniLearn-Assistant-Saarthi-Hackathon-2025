@@ -2,15 +2,129 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Login | UniLearn</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | UniLearn - AI-Powered Multi-Sensory Learning</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Open+Dyslexic:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+
 </head>
 <body>
-  <h2>Login</h2>
-  <form method="POST" action="/login">
-    <input type="email" name="email" placeholder="Email" required><br><br>
-    <input type="password" name="password" placeholder="Password" required><br><br>
-    <button type="submit">Login</button>
-  </form>
-  <p>Don't have an account? <a href="/signup">Signup</a></p>
+  <!-- Floating Background Shapes -->
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <!-- Success Message -->
+  <div class="success-message" id="successMessage">
+    <i class="fas fa-check-circle"></i> Login successful! Redirecting to your dashboard...
+  </div>
+
+  <div class="container">
+    <!-- Accessibility Controls -->
+    <div class="accessibility-controls">
+      <button class="accessibility-btn" id="highContrastBtn" aria-label="Toggle high contrast mode">
+        <i class="fas fa-adjust"></i>
+      </button>
+      <button class="accessibility-btn" id="dyslexiaBtn" aria-label="Toggle dyslexia-friendly font">
+        <i class="fas fa-font"></i>
+      </button>
+      <button class="accessibility-btn" id="readAloudBtn" aria-label="Read form aloud">
+        <i class="fas fa-volume-up"></i>
+      </button>
+    </div>
+
+    <!-- Visual Section -->
+    <div class="visual-section">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <span>UniLearn Assistant</span>
+      </div>
+
+      <div class="hero-content">
+        <h1 class="hero-title floating">Welcome Back to UniLearn</h1>
+        <p class="hero-subtitle">Continue your personalized learning and rehabilitation journey with our AI-powered multi-sensory platform.</p>
+        
+        <ul class="features-list">
+          <li><i class="fas fa-robot"></i> Resume AI-Powered Adaptive Learning</li>
+          <li><i class="fas fa-hands"></i> Real-Time Sign Language Support</li>
+          <li><i class="fas fa-chart-line"></i> Track Your Progress & Achievements</li>
+          <li><i class="fas fa-universal-access"></i> Inclusive Design for All Abilities</li>
+          <li><i class="fas fa-language"></i> 50+ Languages & Regional Dialects</li>
+        </ul>
+      </div>
+
+      <!-- 3D Avatar Container -->
+      <div class="avatar-container">
+        <canvas id="avatar-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="form-section">
+      <div class="form-header">
+        <h1 class="form-title">Welcome Back</h1>
+        <p class="form-subtitle">Sign in to continue your learning journey</p>
+      </div>
+
+      <div class="form-container">
+        <form id="loginForm" method="POST" action="/login">
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <div class="input-wrapper">
+              <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required>
+              <i class="fas fa-envelope input-icon"></i>
+            </div>
+            <div class="error-message" id="emailError">
+              <i class="fas fa-exclamation-circle"></i>
+              <span>Please enter a valid email address</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-wrapper">
+              <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password" required>
+              <i class="fas fa-lock input-icon"></i>
+              <button type="button" class="password-toggle" id="passwordToggle">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+            <div class="error-message" id="passwordError">
+              <i class="fas fa-exclamation-circle"></i>
+              <span>Please enter your password</span>
+            </div>
+          </div>
+
+          <div class="checkbox-group">
+            <div class="checkbox" id="rememberCheckbox"></div>
+            <label for="rememberCheckbox" class="checkbox-label">Remember me</label>
+          </div>
+
+          <div class="forgot-password">
+            <a href="/forgot-password">Forgot your password?</a>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="spinner"></span>
+            <span class="btn-text">Sign In</span>
+          </button>
+        </form>
+
+        <div class="signup-link">
+          Don't have an account? <a href="/signup">Create one here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="{{ url_for('static', filename='js/login.js') }}"></script>
 </body>
 </html>
